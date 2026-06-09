@@ -1,0 +1,13 @@
+name: "Policy as Code — Conftest"
+
+on: [push, pull_request]
+
+jobs:
+  conftest:
+    name: "Vérification des configs Kubernetes"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # À compléter :
+      # 1. Installer Conftest
+      # 2. Lancer conftest test sur configs/
