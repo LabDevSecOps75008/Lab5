@@ -1,0 +1,57 @@
+# =============================================================================
+#  Policy as Code — règles de sécurité PHP (Semgrep)
+# =============================================================================
+#  Chaque règle décrit un MOTIF de code dangereux à détecter.
+#  C'est l'équivalent d'un "test unitaire" appliqué à votre code source.
+#
+#  Anatomie d'une règle :
+#    id        -> identifiant unique (apparaît dans la sortie du scan)
+#    languages -> [php]
+#    severity  -> ERROR | WARNING | INFO (ERROR fait échouer la CI)
+#    message   -> ce que voit le développeur + comment corriger
+#    patterns  -> le ou les motifs de code à matcher
+#
+#  Aide-mémoire des motifs :
+#    "..."   matche n'importe quelle chaîne littérale
+#    ...     matche n'importe quelle expression / liste d'arguments
+#    $VAR    métavariable : capture une expression pour la réutiliser
+# =============================================================================
+
+rules:
+  # ---------------------------------------------------------------------------
+  # EXEMPLE FOURNI — Hachage faible (md5 / sha1)
+  # ---------------------------------------------------------------------------
+  - id: weak-password-hash
+    languages: [php]
+    severity: ERROR
+    message: >
+      Hachage faible détecté (md5/sha1). Ces algorithmes sont cassés pour le
+      stockage de secrets. Utilisez password_hash($pwd, PASSWORD_BCRYPT) ou
+      PASSWORD_ARGON2ID, et password_verify() pour la vérification.
+    patterns:
+      - pattern-either:
+          - pattern: md5(...)
+          - pattern: sha1(...)
+
+  # ---------------------------------------------------------------------------
+  # TODO n°1 — Injection SQL
+  # Détectez un appel ->query(...) dont l'argument est construit par
+  # concaténation de chaînes (ex : "SELECT ... '" . $id . "'").
+  # Indice de motif :  $OBJ->query($A . $B)
+  #   ($A . $B = n'importe quelle concaténation passée à query)
+  # ---------------------------------------------------------------------------
+
+  # ---------------------------------------------------------------------------
+  # TODO n°2 — Secret en dur
+  # Détectez une affectation dont le nom contient key/secret/token/password
+  # et dont la valeur est une longue chaîne littérale.
+  # Indice : utilisez "pattern-regex:" (la regex matche le texte brut).
+  # ---------------------------------------------------------------------------
+
+  # ---------------------------------------------------------------------------
+  # TODO n°3 — Injection de commande système
+  # Détectez shell_exec / exec / system / passthru dont l'argument est
+  # construit par concaténation. Utilisez "pattern-either:" pour couvrir
+  # les 4 fonctions.
+  # Indice de motif :  shell_exec($A . $B)
+  # ---------------------------------------------------------------------------
