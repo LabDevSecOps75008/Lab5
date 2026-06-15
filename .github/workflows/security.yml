@@ -1,13 +1,35 @@
-name: "Policy as Code — Conftest"
+name: "Sécurité — Policy as Code (PHP)"
 
 on: [push, pull_request]
 
 jobs:
-  conftest:
-    name: "Vérification des configs Kubernetes"
+  # ===========================================================================
+  #  Job 1 — Analyse du CODE avec nos règles Semgrep (policies/security.yaml)
+  #  La CI échoue dès qu'une règle de sévérité ERROR matche.
+  # ===========================================================================
+  semgrep:
+    name: "SAST — règles maison (Semgrep)"
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:1.97.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Scan du code source"
+        run: semgrep --config policies/security.yaml --error src/
+
+  # ===========================================================================
+  #  Job 2 — Analyse des DÉPENDANCES (composer audit)
+  # ===========================================================================
+  composer-audit:
+    name: "Dépendances vulnérables (composer audit)"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # À compléter :
-      # 1. Installer Conftest
-      # 2. Lancer conftest test sur configs/
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:2.8
+      - name: "Installation des dépendances"
+        run: composer install --no-interaction --no-progress
+      - name: "Audit de sécurité des dépendances"
+        run: composer audit

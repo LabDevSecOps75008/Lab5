@@ -1,0 +1,54 @@
+# =============================================================================
+#  SOLUTION — règles de sécurité PHP (Semgrep)
+#  4 règles -> 4 violations sur src/Api.php
+# =============================================================================
+
+rules:
+  # --- Hachage faible (md5 / sha1) -------------------------------------------
+  - id: weak-password-hash
+    languages: [php]
+    severity: ERROR
+    message: >
+      Hachage faible détecté (md5/sha1). Utilisez password_hash($pwd,
+      PASSWORD_BCRYPT) ou PASSWORD_ARGON2ID, et password_verify().
+    patterns:
+      - pattern-either:
+          - pattern: md5(...)
+          - pattern: sha1(...)
+
+  # --- Injection SQL par concaténation ---------------------------------------
+  - id: sql-injection-concat
+    languages: [php]
+    severity: ERROR
+    message: >
+      Requête SQL construite par concaténation : risque d'injection SQL.
+      Utilisez une requête préparée :
+        $stmt = $db->prepare("SELECT * FROM routers WHERE id = ?");
+        $stmt->bind_param("s", $id);
+    patterns:
+      - pattern: $OBJ->query($A . $B)
+
+  # --- Secret en dur ---------------------------------------------------------
+  - id: hardcoded-secret
+    languages: [php]
+    severity: ERROR
+    message: >
+      Secret potentiellement en dur dans le code. Déplacez-le hors du dépôt
+      (variable d'environnement, gestionnaire de secrets) : getenv('API_KEY').
+    patterns:
+      - pattern-regex: '(?i)(api[_-]?key|secret|token|passwd|password)\s*=\s*["''][^"'']{12,}["'']'
+
+  # --- Injection de commande système -----------------------------------------
+  - id: command-injection
+    languages: [php]
+    severity: ERROR
+    message: >
+      Commande système construite par concaténation : risque d'injection de
+      commande (RCE). Évitez le shell ; si indispensable, utilisez
+      escapeshellarg() sur chaque argument.
+    patterns:
+      - pattern-either:
+          - pattern: shell_exec($A . $B)
+          - pattern: exec($A . $B)
+          - pattern: system($A . $B)
+          - pattern: passthru($A . $B)
