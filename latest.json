@@ -1,0 +1,105 @@
+{
+ "score": 0,
+ "grade": "F",
+ "sha": "90407453304d327ad51c78479f452d501b69f1dd",
+ "head_sha": "90407453304d327ad51c78479f452d501b69f1dd",
+ "run_id": "30017556165",
+ "generated_at": "2026-07-23T14:49:12.358860+00:00",
+ "jobs": {
+  "semgrep": "failure",
+  "gitleaks": "failure",
+  "trivy": "failure"
+ },
+ "semgrep_findings": [
+  {
+   "severity": "WARNING",
+   "blocking": false,
+   "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+   "file": ".github/workflows/security.yml",
+   "line": 16,
+   "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: ac",
+   "remediation": "See https://semgrep.dev/r/yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+   "severity": "WARNING",
+   "blocking": false,
+   "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+   "file": ".github/workflows/security.yml",
+   "line": 27,
+   "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: ac",
+   "remediation": "See https://semgrep.dev/r/yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+   "severity": "WARNING",
+   "blocking": false,
+   "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+   "file": ".github/workflows/security.yml",
+   "line": 28,
+   "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: ac",
+   "remediation": "See https://semgrep.dev/r/yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+   "severity": "ERROR",
+   "blocking": true,
+   "rule": "php.lang.security.exec-use.exec-use",
+   "file": "solution/Api.fixed.php",
+   "line": 43,
+   "message": "Executing non-constant commands. This can lead to command injection.",
+   "remediation": "See https://semgrep.dev/r/php.lang.security.exec-use.exec-use"
+  },
+  {
+   "severity": "ERROR",
+   "blocking": true,
+   "rule": "php.lang.security.exec-use.exec-use",
+   "file": "src/Api.php",
+   "line": 55,
+   "message": "Executing non-constant commands. This can lead to command injection.",
+   "remediation": "See https://semgrep.dev/r/php.lang.security.exec-use.exec-use"
+  }
+ ],
+ "trivy_vulnerabilities": [
+  {
+   "severity": "HIGH",
+   "blocking": true,
+   "id": "CVE-2020-13625",
+   "package": "phpmailer/phpmailer",
+   "installed": "v6.1.0",
+   "fixed": "6.1.6",
+   "title": "PHPMailer before 6.1.6 contains an output escaping bug when the name o ...",
+   "remediation": "Upgrade phpmailer/phpmailer to 6.1.6."
+  },
+  {
+   "severity": "HIGH",
+   "blocking": true,
+   "id": "CVE-2021-34551",
+   "package": "phpmailer/phpmailer",
+   "installed": "v6.1.0",
+   "fixed": "6.5.0",
+   "title": "RCE affecting Windows hosts via UNC paths to translation files",
+   "remediation": "Upgrade phpmailer/phpmailer to 6.5.0."
+  },
+  {
+   "severity": "HIGH",
+   "blocking": true,
+   "id": "CVE-2021-3603",
+   "package": "phpmailer/phpmailer",
+   "installed": "v6.1.0",
+   "fixed": "6.5.0",
+   "title": "PHPMailer 6.4.1 and earlier contain a vulnerability that can result in ...",
+   "remediation": "Upgrade phpmailer/phpmailer to 6.5.0."
+  }
+ ],
+ "gitleaks_leaks": [
+  {
+   "severity": "CRITICAL",
+   "blocking": true,
+   "rule": "generic-api-key",
+   "file": "src/Api.php",
+   "line": 22,
+   "description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+   "commit": "c7a7b61",
+   "remediation": "Rotate the secret, move it to an env var, purge it from git history."
+  }
+ ],
+ "waivers": []
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "head_sha": "90407453304d327ad51c78479f452d501b69f1dd",
+  "sha": "90407453304d327ad51c78479f452d501b69f1dd",
+  "score": 0,
+  "grade": "F",
+  "generated_at": "2026-07-23T14:49:12.358860+00:00",
+  "jobs": {
+   "semgrep": "failure",
+   "gitleaks": "failure",
+   "trivy": "failure"
+  },
+  "blocking_count": 6,
+  "advisory_count": 3
+ }
+]
